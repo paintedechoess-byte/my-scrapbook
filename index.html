@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Full Page Flipbook</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+      background: #fdeef2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      width: 100%;
+      max-width: 800px;
+      height: 90vh;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+    .intro {
+      padding: 40px;
+    }
+    .intro h1 {
+      color: #9b2b3a;
+      margin-bottom: 20px;
+    }
+    .open-btn {
+      background: #ff7b8a;
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .book-wrap {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    .page-content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      color: #9b2b3a;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .controls {
+      position: absolute;
+      bottom: 20px;
+      display: flex;
+      gap: 12px;
+    }
+    .controls button {
+      background: #ff7b8a;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .page-indicator {
+      position: absolute;
+      top: 20px;
+      color: #666;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Intro -->
+    <div id="intro" class="intro">
+      <h1>Hi love, I made this little flipbook for you 💖</h1>
+      <button id="openBtn" class="open-btn">Open Flipbook 💕</button>
+    </div>
+
+    <!-- Book -->
+    <div id="book" class="book-wrap">
+      <div id="page" class="page-content"></div>
+      <div id="indicator" class="page-indicator"></div>
+      <div class="controls">
+        <button id="prev">◀ Prev</button>
+        <button id="next">Next ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Background music
+    const audio = new Audio('assets/music/close_to_you.mp3'); // your mp3
+    audio.loop = true;
+    audio.volume = 0.18;
+
+    // Elements
+    const intro = document.getElementById('intro');
+    const book = document.getElementById('book');
+    const openBtn = document.getElementById('openBtn');
+    const pageEl = document.getElementById('page');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const indicator = document.getElementById('indicator');
+
+    // Pages content (full page)
+    const pages = [
+      '💌 Page 1: Hi love, I made this for you!',
+      '🌸 Page 2: Remember our first date?',
+      '🌹 Page 3: I love you more each day.',
+      '✨ Page 4: Forever and always 💖'
+    ];
+    let currentPage = 0;
+
+    function showPage(index) {
+      pageEl.textContent = pages[index];
+      indicator.textContent = `Page ${index + 1} of ${pages.length}`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === pages.length - 1;
+    }
+
+    openBtn.addEventListener('click', async () => {
+      intro.style.display = 'none';
+      book.style.display = 'flex';
+      showPage(currentPage);
+      try { await audio.play(); } catch(e) { console.warn('Audio play failed:', e); }
+    });
+
+    prevBtn.addEventListener('click', () => { if(currentPage>0){ currentPage--; showPage(currentPage); } });
+    nextBtn.addEventListener('click', () => { if(currentPage<pages.length-1){ currentPage++; showPage(currentPage); } });
+  </script>
+</body>
+</html>
